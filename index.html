@@ -33,16 +33,58 @@
     <link rel="icon" href="favicon-16x16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
     <script src="site.js" defer></script>
+    <script>
+      (function () {
+        try {
+          if (sessionStorage.getItem("ibandesk-intro-seen")) return;
+          if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (/[?&]nointro\b/.test(location.search)) return;
+          document.documentElement.classList.add("intro-on");
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="page-home">
+  <body>
+    <div class="ibd-intro" id="ibd-intro" aria-hidden="true">
+      <div class="ibd-intro-stage">
+        <div class="ibd-intro-halo"></div>
+        <div class="ibd-intro-tile">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="2 -2 60 68" width="60" height="68" aria-hidden="true" focusable="false">
+            <path d="M4 4 H36 V13 H13 V51 H22 V60 H4 Z" fill="#0F3D34"/>
+            <path d="M60 60 H28 V51 H51 V13 H42 V4 H60 Z" fill="#0F3D34"/>
+            <rect x="29" y="0" width="6" height="64" fill="#B8863B"/>
+          </svg>
+        </div>
+        <div class="ibd-intro-word">IBAN<span>desk</span></div>
+        <div class="ibd-intro-line" aria-hidden="true"></div>
+        <div class="ibd-intro-tag">Corporate accounts · EMI onboarding</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var root = document.documentElement, el = document.getElementById("ibd-intro");
+        if (!el) return;
+        if (!root.classList.contains("intro-on")) { el.parentNode.removeChild(el); return; }
+        try { sessionStorage.setItem("ibandesk-intro-seen", "1"); } catch (e) {}
+        var done = false, evs = ["pointerdown", "keydown", "wheel", "touchstart"];
+        function end(skip) {
+          if (done) return; done = true;
+          evs.forEach(function (n) { window.removeEventListener(n, onSkip, true); });
+          el.classList.add(skip ? "is-skip" : "is-out");
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+            root.classList.remove("intro-on");
+          }, skip ? 240 : 480);
+        }
+        function onSkip() { end(true); }
+        evs.forEach(function (n) { window.addEventListener(n, onSkip, { capture: true, passive: true }); });
+        setTimeout(function () { end(false); }, 2000);
+      })();
+    </script>
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="ibd-lockup" href="./" aria-label="IBANdesk home">
-          <svg class="ibd-mark ibd-mark-intro" xmlns="http://www.w3.org/2000/svg" viewBox="2 -2 60 68" width="27" height="30" aria-hidden="true" focusable="false">
-            <path class="mark-left" d="M4 4 H36 V13 H13 V51 H22 V60 H4 Z" fill="#0F3D34"/>
-            <path class="mark-right" d="M60 60 H28 V51 H51 V13 H42 V4 H60 Z" fill="#0F3D34"/>
-            <rect class="mark-bar" x="29" y="0" width="6" height="64" fill="#B8863B"/>
-          </svg>
+          <img class="ibd-mark" src="brand/ibandesk-mark.svg" alt="" width="27" height="30" />
           <span class="ibd-wordmark">IBANdesk</span>
         </a>
         <nav class="nav">
