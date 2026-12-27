@@ -586,12 +586,31 @@ html.intro-on .ibd-intro {
   overflow: hidden;
   background: #F7F6F2;
   box-shadow: 0 0 0 1px rgba(184, 134, 59, 0.45), 0 0 42px rgba(184, 134, 59, 0.28), 0 24px 50px -12px rgba(0, 0, 0, 0.55);
-  animation: ibdTileIn 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  animation: ibdTileIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .ibd-intro-tile svg {
   display: block;
   width: 52px;
   height: auto;
+  overflow: visible;
+}
+.ibd-intro-mark .mark-left,
+.ibd-intro-mark .mark-right,
+.ibd-intro-mark .mark-bar {
+  transform-box: fill-box;
+}
+.ibd-intro-mark .mark-left {
+  opacity: 0;
+  animation: ibdBracketLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.ibd-intro-mark .mark-right {
+  opacity: 0;
+  animation: ibdBracketRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+.ibd-intro-mark .mark-bar {
+  opacity: 0;
+  transform-origin: center top;
+  animation: ibdBarIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) 0.73s both;
 }
 .ibd-intro-tile::after {
   content: "";
@@ -599,7 +618,7 @@ html.intro-on .ibd-intro {
   inset: 0;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 65%);
   transform: translateX(-120%);
-  animation: ibdSheen 0.8s ease-in-out 0.45s both;
+  animation: ibdSheen 0.8s ease-in-out 1.08s both;
 }
 .ibd-intro-word {
   margin-top: 22px;
@@ -609,7 +628,7 @@ html.intro-on .ibd-intro {
   letter-spacing: -0.02em;
   line-height: 1;
   color: #F7F6F2;
-  animation: ibdRise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+  animation: ibdRise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 1.15s both;
 }
 .ibd-intro-word span { color: #B8863B; }
 .ibd-intro-line {
@@ -619,7 +638,7 @@ html.intro-on .ibd-intro {
   background: #B8863B;
   transform: scaleX(0);
   transform-origin: center;
-  animation: ibdLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+  animation: ibdLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.32s both;
 }
 .ibd-intro-tag {
   margin-top: 14px;
@@ -629,7 +648,7 @@ html.intro-on .ibd-intro {
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: #B8863B;
-  animation: ibdTag 0.6s ease-out 0.45s both;
+  animation: ibdTag 0.6s ease-out 1.48s both;
 }
 .ibd-intro.is-out { opacity: 0; visibility: hidden; }
 .ibd-intro.is-out .ibd-intro-stage { transform: scale(1.06); filter: blur(2px); }
@@ -640,8 +659,21 @@ html.intro-on .ibd-intro {
   transition-delay: 0s, 0.22s;
 }
 @keyframes ibdTileIn {
-  0% { opacity: 0; transform: scale(0.72) translateY(10px); }
+  0% { opacity: 0; transform: scale(0.92); }
   100% { opacity: 1; transform: none; }
+}
+@keyframes ibdBracketLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ibdBracketRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ibdBarIn {
+  0% { opacity: 0; transform: scaleY(0); }
+  78% { opacity: 1; transform: scaleY(1.05); }
+  100% { opacity: 1; transform: scaleY(1); }
 }
 @keyframes ibdHalo {
   0% { opacity: 0; transform: scale(0.6); }
