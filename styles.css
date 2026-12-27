@@ -628,6 +628,7 @@ html.intro-on .ibd-intro {
   letter-spacing: -0.02em;
   line-height: 1;
   color: #F7F6F2;
+  white-space: nowrap;
   animation: ibdRise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 1.15s both;
 }
 .ibd-intro-word span { color: #B8863B; }
@@ -639,16 +640,6 @@ html.intro-on .ibd-intro {
   transform: scaleX(0);
   transform-origin: center;
   animation: ibdLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.32s both;
-}
-.ibd-intro-tag {
-  margin-top: 14px;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: #B8863B;
-  animation: ibdTag 0.6s ease-out 1.48s both;
 }
 .ibd-intro.is-out { opacity: 0; visibility: hidden; }
 .ibd-intro.is-out .ibd-intro-stage { transform: scale(1.06); filter: blur(2px); }
@@ -682,31 +673,18 @@ html.intro-on .ibd-intro {
 }
 @keyframes ibdSheen { to { transform: translateX(120%); } }
 @keyframes ibdRise {
-  from { opacity: 0; transform: translateY(12px); letter-spacing: 0.08em; }
-  to { opacity: 1; transform: none; letter-spacing: -0.02em; }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes ibdLine {
   from { opacity: 0; transform: scaleX(0); }
   to { opacity: 1; transform: scaleX(1); }
-}
-@keyframes ibdTag {
-  from { opacity: 0; letter-spacing: 0.6em; }
-  to { opacity: 0.95; letter-spacing: 0.32em; }
 }
 @media (max-width: 820px) {
   .ibd-intro-tile { width: 96px; height: 96px; border-radius: 24px; }
   .ibd-intro-tile svg { width: 40px; }
   .ibd-intro-halo { top: 48px; width: 260px; height: 260px; margin: -130px 0 0 -130px; }
   .ibd-intro-word { margin-top: 18px; }
-  .ibd-intro-tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.24em;
-    animation-name: ibdTagMobile;
-  }
-}
-@keyframes ibdTagMobile {
-  from { opacity: 0; letter-spacing: 0.48em; }
-  to { opacity: 0.95; letter-spacing: 0.24em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.intro-on .ibd-intro { display: none; }
